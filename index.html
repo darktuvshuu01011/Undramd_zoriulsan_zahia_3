@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#14263b">
+<title>Ундрамд зориулсан захиа #3 ❄️</title>
+<style>
+:root{--night:#102238;--cream:#fff8ec;--gold:#e9c99a;--ink:#594638}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Georgia,"Times New Roman",serif;color:#f8eee0;
+background:radial-gradient(ellipse at 50% 0%,#35516b 0,#172d45 48%,#0c1a2b 100%);
+display:flex;align-items:center;justify-content:center;padding:24px;overflow-x:hidden}
+body:before{content:"❄       ✦          ❄       ✧        ❄";position:fixed;inset:5% 0 auto;text-align:center;color:#dceaf4;opacity:.28;font-size:22px;letter-spacing:18px;pointer-events:none}
+.wrap{width:min(100%,560px);position:relative}
+.cover,.letter{border:1px solid rgba(233,201,154,.48);border-radius:24px;box-shadow:0 24px 70px #0007}
+.cover{padding:34px 26px;text-align:center;background:linear-gradient(145deg,#203c56ee,#102238f2)}
+h1{font-size:clamp(28px,7vw,40px);line-height:1.2;margin:4px 0 12px;color:#fff2df}
+.kicker{letter-spacing:3px;font:11px Arial,sans-serif;color:#c6d8e6}
+.snow{font-size:28px;margin:10px}
+.intro{color:#d9e4ec;line-height:1.7}
+.lock{margin:25px auto 0;padding:22px;border-radius:18px;background:#ffffff0c;border:1px solid #ffffff20}
+.lock h2{font-size:22px;margin:0 0 10px}
+input{width:100%;padding:15px;border:1px solid #b9cbd8;border-radius:10px;background:#fff;color:#25384a;font-size:16px;outline:none}
+button{width:100%;margin-top:12px;padding:15px;border:0;border-radius:10px;background:linear-gradient(110deg,#ead1a9,#c89e69);color:#26384a;font-weight:bold;font-size:16px;cursor:pointer}
+button:hover{filter:brightness(1.06)}
+#error{min-height:20px;color:#ffc3c3;font:13px Arial,sans-serif;margin:9px 0 0}
+.foot{font:12px Arial,sans-serif;color:#a9bdcc;margin-top:22px}
+.letter{display:none;background:var(--cream);color:var(--ink);padding:clamp(24px,6vw,42px);animation:open .7s ease}
+@keyframes open{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.letter h2{text-align:center;color:#9b7048;font-size:27px;margin:0 0 25px}
+.letter h3{font-size:23px;color:#76533d;margin:0 0 18px}
+.letter p{font-size:17px;line-height:1.9;white-space:pre-line}
+.rule{height:1px;background:#dfcbb3;margin:24px 0}
+.end{text-align:center;color:#9b7048}
+.end strong{display:block;font-size:22px;margin:8px}
+.signature{font-style:italic;font-size:14px!important}
+@media(max-width:420px){body{padding:14px}.cover{padding:28px 18px}.letter p{font-size:16px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<section class="cover" id="cover">
+  <div class="snow">❄️ ✨ ❄️</div>
+  
+  <h1>Ундрамд зориулсан<br>захиа #3</h1>
+  <p class="intro">Надруу хайртай гэж бичээд нууц үгээ аваарай ❤️</p>
+  <div class="lock">
+    <h2>🔐 Нууц захиа</h2>
+    <input id="password" type="password" placeholder="Нууц үгээ энд бичээрэй..." autocomplete="off">
+    <button id="openBtn">Захиа нээх ❤️</button>
+    <div id="error" aria-live="polite"></div>
+  </div>
+  <div class="foot">Made with love, just for Undram ✨</div>
+</section>
+<article class="letter" id="letter">
+  <h2>For my Undram 🤍</h2>
+  <h3>Хөөрхөн Ундрамд✨</h3>
+  <p>Хааяа чамаараа аймар бахархах юм аа. Өнөөдөр чинийхээ мундаг тэвчээртэй занг нь олж хараад бодсон юм аа. Яаж ингэж бага нойртой мөртлөө нойр нь хүрсэн ч удаан сууж төвлөрч ажлаа хийж чаддаг байна аа гэж бодох юм аа. Дотроо их тэвчиж л байгаа байх гэхдээ л мундаг тэвчээртэй охин шүү.
+
+Чи минь хангалттай сайн мундаг байгаа шүү.
+Чадна гэдгийг чинь би чинь сайн мэдэж байгаа шүү.
+Амжилт чамдаа маш их хайртай шүү❤️❤️</p>
+  <div class="rule"></div>
+  <div class="end">
+    <div>❄️ 🎄 ✨ 🎄 ❄️</div>
+    <strong>Happy December hhe</strong>
+    <p class="signature">Аз жаргал, амжилт бүтээлийг хүсэе ххэ ❤️</p>
+  </div>
+</article>
+</main>
+<script>
+const secret = "надруу хайртай гэж бичээд нууц үгээ аваарай";
+const input = document.getElementById("password");
+function unlock(){
+  if(input.value.trim().toLocaleLowerCase("mn") === secret){
+    document.getElementById("cover").style.display="none";
+    document.getElementById("letter").style.display="block";
+  } else {
+    document.getElementById("error").textContent="Өө, нууц үг буруу байна аа. Дахиад нэг оролдоод үзээрэй. 🥺";
+    input.focus();
+  }
+}
+document.getElementById("openBtn").addEventListener("click",unlock);
+input.addEventListener("keydown",e=>{if(e.key==="Enter")unlock()});
+</script>
+</body>
+</html>
